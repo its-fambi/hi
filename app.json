@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Closet Roulette",
+    "slug": "closet-roulette",
+    "version": "1.0.0",
+    "scheme": "closetroulette",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/images/icon.png",
+    "backgroundColor": "#101014",
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#101014"
+    },
+    "android": {
+      "package": "com.closetroulette.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#101014"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "exportFilePath": "/storage/emulated/0/ClosetRouletteReports"
+    },
+    "ios": {
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Closet Roulette uses microphone for voice features",
+        "NSPhotoLibraryUsageDescription": "Closet Roulette needs your photos to add clothes to your closet",
+        "NSCameraUsageDescription": "Closet Roulette needs the camera to photograph your clothes"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Closet Roulette needs your photos to add clothes to your closet.",
+          "cameraPermission": "Closet Roulette needs the camera to photograph your clothes."
+        }
+      ]
+    ],
+    "extra": {
+      "privacyPolicyUrl": "https://closetroulette.app/privacy-policy",
+      "termsOfServiceUrl": "https://closetroulette.app/terms-of-service",
+      "supportUrl": "https://closetroulette.app/support",
+      "router": {},
+      "eas": {
+        "projectId": "ce5e26f7-8b34-486f-82eb-811380e2dcfd"
+      }
+    }
+  }
+}
