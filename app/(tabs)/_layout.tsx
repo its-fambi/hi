@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
 import { Home, Shirt, Sparkles, User, Users, Settings, Home as HomeFilled, Shirt as ShirtFilled, Sparkles as SparklesFilled, User as UserFilled, Users as UsersFilled, Settings as SettingsFilled } from 'lucide-react-native';
 import { colors } from '../../constants/colors';
 
 export default function TabLayout() {
   const [activeTab, setActiveTab] = useState('index');
+  const router = useRouter();
 
   const tabs = [
     { key: 'index', label: 'Home', icon: <Home color={colors.text.tertiary} size={24} />, activeIcon: <HomeFilled color={colors.interactive.primary} size={24} /> },
@@ -29,13 +30,16 @@ export default function TabLayout() {
           key={tab.key}
           name={tab.key}
           options={{
-            tabBarButton: ({ focused }) => (
+            tabBarButton: (props: any) => (
               <TouchableOpacity
                 style={styles.tabButton}
                 activeOpacity={0.7}
-                onPress={() => setActiveTab(tab.key)}
+                onPress={() => {
+                  setActiveTab(tab.key);
+                  router.push(`/(tabs)/${tab.key}`);
+                }}
               >
-                {focused ? tab.activeIcon : tab.icon}
+                {props.focused ? tab.activeIcon : tab.icon}
               </TouchableOpacity>
             ),
           }}
