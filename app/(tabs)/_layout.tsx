@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { Tabs } from 'expo-router';
 import { Home, Shirt, Sparkles, User, Users, Settings, Home as HomeFilled, Shirt as ShirtFilled, Sparkles as SparklesFilled, User as UserFilled, Users as UsersFilled, Settings as SettingsFilled } from 'lucide-react-native';
 import { colors } from '../../constants/colors';
-import { MotionTabBar } from '../../components/motion/MotionTabBar';
 
 export default function TabLayout() {
   const [activeTab, setActiveTab] = useState('index');
@@ -21,6 +21,7 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: { backgroundColor: 'transparent' },
+        tabBarShowLabel: false,
       }}
     >
       {tabs.map((tab) => (
@@ -28,18 +29,27 @@ export default function TabLayout() {
           key={tab.key}
           name={tab.key}
           options={{
-            tabBarButton: () => (
-              <MotionTabBar
-                tabs={tabs}
-                activeTab={activeTab}
-                onTabPress={(key) => setActiveTab(key)}
-                variant="floating"
-                style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}
-              />
-            )
+            tabBarButton: ({ focused }) => (
+              <TouchableOpacity
+                style={styles.tabButton}
+                activeOpacity={0.7}
+                onPress={() => setActiveTab(tab.key)}
+              >
+                {focused ? tab.activeIcon : tab.icon}
+              </TouchableOpacity>
+            ),
           }}
         />
       ))}
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tabButton: {
+    width: 60,
+    height: 56,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

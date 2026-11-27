@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -8,6 +8,7 @@ import { isSupabaseConfigured } from '../lib/supabase';
 import { colors } from '../constants/colors';
 import { spacing } from '../constants/spacing';
 import { typography } from '../constants/typography';
+import LoadingScreen from '../components/LoadingScreen';
 
 function Gate() {
   const { session, profile, loading } = useAuth();
@@ -29,11 +30,7 @@ function Gate() {
   }, [session, profile?.onboarding_completed, loading, segments, router]);
 
   if (loading) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator color={colors.interactive.primary} size="large" />
-      </View>
-    );
+    return <LoadingScreen isLoading={loading} onFinish={() => {}} />;
   }
   return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background.primary } }} />;
 }
