@@ -101,10 +101,10 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isLoading, onFinish }) =>
       <Animated.View style={[styles.sparkle, { left: 60, top: 120 }, sparkleAnimatedStyle2]} />
       <Animated.View style={[styles.sparkle, { left: 240, top: 280 }, sparkleAnimatedStyle3]} />
 
-      {/* Emblem container - hanger + roulette wheel */}
+      {/* Emblem container - roulette wheel + hanger */}
       <View style={styles.emblemContainer}>
         <Animated.View style={[styles.wheelContainer, wheelAnimatedStyle]}>
-          <Image source={require('../assets/images/icon.png')} style={styles.emblem} />
+          <Image source={require('../assets/images/roulette-wheel.png')} style={styles.emblem} />
         </Animated.View>
       </View>
 
