@@ -10,6 +10,7 @@ import Animated, {
   interpolate,
   Extrapolate,
   runOnJS,
+  Easing,
 } from 'react-native-reanimated';
 import { colors } from '../constants/colors';
 
@@ -52,35 +53,35 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isLoading, onFinish }) =>
   useEffect(() => {
     // Continuous wheel spin (360deg over 4s, repeat)
     wheelRotate.value = withRepeat(
-      withTiming(360, { duration: 4000, easing: (t) => t }),
+      withTiming(360, { duration: 4000, easing: Easing.linear }),
       -1,
       false
     );
 
     // Sparkle 1: slow pulse
     sparkle1.value = withRepeat(
-      withTiming(1, { duration: 1500, easing: (t) => Math.sin(t * Math.PI) }),
+      withTiming(1, { duration: 1500, easing: Easing.linear }),
       -1,
       true
     );
 
     // Sparkle 2: medium pulse (offset)
     sparkle2.value = withDelay(500, withRepeat(
-      withTiming(1, { duration: 1200, easing: (t) => Math.sin(t * Math.PI) }),
+      withTiming(1, { duration: 1200, easing: Easing.linear }),
       -1,
       true
     ));
 
     // Sparkle 3: fast pulse (offset)
     sparkle3.value = withDelay(1000, withRepeat(
-      withTiming(1, { duration: 1800, easing: (t) => Math.sin(t * Math.PI) }),
+      withTiming(1, { duration: 1800, easing: Easing.linear }),
       -1,
       true
     ));
 
     // Hanger gentle float
     hangerFloat.value = withRepeat(
-      withTiming(-8, { duration: 1500, easing: (t) => Math.sin(t * Math.PI) }),
+      withTiming(-8, { duration: 1500, easing: Easing.linear }),
       -1,
       true
     );
