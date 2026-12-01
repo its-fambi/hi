@@ -298,4 +298,23 @@ export const colorsLight = {
 export const colors = colorsDark;
 
 export type ColorScheme = 'dark' | 'light';
-export type Colors = typeof colorsDark;
+export type Colors = {
+  background: typeof colorsDark.background;
+  surface: typeof colorsDark.surface;
+  border: typeof colorsDark.border;
+  text: typeof colorsDark.text;
+  brand: Omit<typeof colorsDark.brand, 'gradient'> & { gradient: readonly [string, string] };
+  status: typeof colorsDark.status;
+  interactive: typeof colorsDark.interactive;
+  midnight: string;
+  graphite: string;
+  graphiteLight: string;
+  violet: string;
+  lightViolet: string;
+  ivory: string;
+  muted: string;
+  legacyBorder: string;
+  legacyDanger: string;
+  legacySuccess: string;
+  legacyError: string;
+};

@@ -1,20 +1,21 @@
 import React, { useCallback, useState } from 'react';
 import { Alert, StyleSheet, Switch, Text, View, TouchableOpacity } from 'react-native';
-import { useFocusEffect } from 'expo-router';
-import { User, Bell, Shield, Palette, Moon, HelpCircle, LogOut, ChevronRight } from 'lucide-react-native';
+import { useFocusEffect, router } from 'expo-router';
+import { User, Bell, Shield, Palette, Moon, HelpCircle, LogOut, ChevronRight, Sun } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Screen, SectionTitle } from '../../components/Screen';
 import { AppButton } from '../../components/AppButton';
 import { useAuth } from '../../hooks/useAuth';
-import { colors } from '../../constants/colors';
+import { useTheme, THEME_COLORS } from '../../context/ThemeContext';
 import { radius, spacing } from '../../constants/spacing';
 
 export default function SettingsScreen() {
   const { user, profile, signOut, refreshProfile } = useAuth();
+  const { colorScheme, toggleColorScheme, themeColor, setThemeColor, colors: themeColors } = useTheme();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
   const [showAccountSheet, setShowAccountSheet] = useState(false);
   const [showDeleteAlert, setShowDeleteAlert] = useState(false);
+  const [showThemePicker, setShowThemePicker] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -23,8 +24,8 @@ export default function SettingsScreen() {
   );
 
   return (
-    <Screen>
-      <LinearGradient colors={[colors.violet, '#4C2A9E']} style={styles.hero} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
+    <Screen style={{ backgroundColor: themeColors.background.primary }}>
+      <LinearGradient colors={[themeColors.brand.gradient[0], themeColors.brand.gradient[1]]} style={styles.hero} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
         <View style={styles.avatarWrapper}>
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>{profile?.username?.charAt(0).toUpperCase() ?? '?'}</Text>
@@ -36,85 +37,94 @@ export default function SettingsScreen() {
 
       <View style={styles.content}>
         <SectionTitle>Account</SectionTitle>
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: themeColors.surface.primary, borderColor: themeColors.border.primary }]}>
           <SettingsRow
-            icon={<User color={colors.text.primary} size={22} />}
+            icon={<User color={themeColors.text.primary} size={22} />}
             label="Account Settings"
             description="Username, email, password"
             onPress={() => setShowAccountSheet(true)}
+            themeColors={themeColors}
           />
           <SettingsRow
-            icon={<Bell color={colors.text.primary} size={22} />}
+            icon={<Bell color={themeColors.text.primary} size={22} />}
             label="Notifications"
             description="Push notifications and emails"
             trailing={
               <Switch
                 value={notificationsEnabled}
                 onValueChange={setNotificationsEnabled}
-                trackColor={{ false: colors.border.primary, true: colors.violet }}
-                thumbColor={colors.ivory}
+                trackColor={{ false: themeColors.border.primary, true: themeColors.brand.primary }}
+                thumbColor={themeColors.background.primary}
               />
             }
+            themeColors={themeColors}
           />
         </View>
 
         <SectionTitle>Appearance</SectionTitle>
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: themeColors.surface.primary, borderColor: themeColors.border.primary }]}>
           <SettingsRow
-            icon={<Moon color={colors.text.primary} size={22} />}
-            label="Dark Mode"
-            description="System default (dark)"
+            icon={colorScheme === 'dark' ? <Moon color={themeColors.text.primary} size={22} /> : <Sun color={themeColors.text.primary} size={22} />}
+            label="Color Scheme"
+            description={colorScheme === 'dark' ? 'Dark mode' : 'Light mode'}
             trailing={
               <Switch
-                value={darkMode}
-                onValueChange={setDarkMode}
-                trackColor={{ false: colors.border.primary, true: colors.violet }}
-                thumbColor={colors.ivory}
+                value={colorScheme === 'dark'}
+                onValueChange={() => toggleColorScheme()}
+                trackColor={{ false: themeColors.border.primary, true: themeColors.brand.primary }}
+                thumbColor={themeColors.background.primary}
               />
             }
+            themeColors={themeColors}
           />
           <SettingsRow
-            icon={<Palette color={colors.text.primary} size={22} />}
+            icon={<Palette color={themeColors.text.primary} size={22} />}
             label="Theme Color"
-            description="Violet (default)"
-            onPress={() => Alert.alert('Coming Soon', 'Custom themes coming in a future update!')}
+            description={THEME_COLORS.find(c => c.value === themeColor)?.name ?? 'Custom'}
+            onPress={() => setShowThemePicker(true)}
+            themeColors={themeColors}
           />
         </View>
 
         <SectionTitle>Privacy & Security</SectionTitle>
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: themeColors.surface.primary, borderColor: themeColors.border.primary }]}>
           <SettingsRow
-            icon={<Shield color={colors.text.primary} size={22} />}
+            icon={<Shield color={themeColors.text.primary} size={22} />}
             label="Privacy Settings"
             description="Data sharing, profile visibility"
             onPress={() => Alert.alert('Coming Soon', 'Privacy controls coming soon!')}
+            themeColors={themeColors}
           />
           <SettingsRow
-            icon={<HelpCircle color={colors.text.primary} size={22} />}
+            icon={<HelpCircle color={themeColors.text.primary} size={22} />}
             label="Help & Support"
             description="FAQ, contact us, feedback"
             onPress={() => Alert.alert('Help & Support', 'Visit our website or email support@closetroulette.app')}
+            themeColors={themeColors}
           />
         </View>
 
         <SectionTitle>About</SectionTitle>
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: themeColors.surface.primary, borderColor: themeColors.border.primary }]}>
           <SettingsRow
-            icon={<ChevronRight color={colors.text.tertiary} size={22} />}
+            icon={<ChevronRight color={themeColors.text.tertiary} size={22} />}
             label="Version"
             description="1.0.0 (build 1)"
+            themeColors={themeColors}
           />
           <SettingsRow
-            icon={<ChevronRight color={colors.text.tertiary} size={22} />}
+            icon={<ChevronRight color={themeColors.text.tertiary} size={22} />}
             label="Terms of Service"
             description="Read our terms"
-            onPress={() => Alert.alert('Terms of Service', 'View at closetroulette.app/terms')}
+            onPress={() => router.push('/(tabs)/terms')}
+            themeColors={themeColors}
           />
           <SettingsRow
-            icon={<ChevronRight color={colors.text.tertiary} size={22} />}
+            icon={<ChevronRight color={themeColors.text.tertiary} size={22} />}
             label="Privacy Policy"
             description="Read our privacy policy"
-            onPress={() => Alert.alert('Privacy Policy', 'View at closetroulette.app/privacy')}
+            onPress={() => router.push('/(tabs)/privacy')}
+            themeColors={themeColors}
           />
         </View>
 
@@ -141,6 +151,7 @@ export default function SettingsScreen() {
             onCancel={() => setShowDeleteAlert(false)}
             confirmText="Delete Forever"
             destructive
+            themeColors={themeColors}
           />
         )}
 
@@ -151,6 +162,16 @@ export default function SettingsScreen() {
               setShowAccountSheet(false);
               setShowDeleteAlert(true);
             }}
+            themeColors={themeColors}
+          />
+        )}
+
+        {showThemePicker && (
+          <ThemePickerModal
+            onClose={() => setShowThemePicker(false)}
+            onSelect={setThemeColor}
+            currentColor={themeColor}
+            themeColors={themeColors}
           />
         )}
       </View>
@@ -164,20 +185,21 @@ interface SettingsRowProps {
   description?: string;
   trailing?: React.ReactNode;
   onPress?: () => void;
+  themeColors: any;
 }
 
-const SettingsRow = ({ icon, label, description, trailing, onPress }: SettingsRowProps) => (
+const SettingsRow = ({ icon, label, description, trailing, onPress, themeColors }: SettingsRowProps) => (
   <TouchableOpacity
     style={[styles.row, onPress && styles.rowPressable]}
     onPress={onPress}
     activeOpacity={0.7}
   >
-    <View style={styles.rowIcon}>{icon}</View>
+    <View style={[styles.rowIcon, { backgroundColor: themeColors.surface.secondary }]}>{icon}</View>
     <View style={styles.rowContent}>
-      <Text style={styles.rowLabel}>{label}</Text>
-      {description && <Text style={styles.rowDescription}>{description}</Text>}
+      <Text style={[styles.rowLabel, { color: themeColors.text.primary }]}>{label}</Text>
+      {description && <Text style={[styles.rowDescription, { color: themeColors.text.tertiary }]}>{description}</Text>}
     </View>
-    {trailing || (onPress && <ChevronRight color={colors.text.tertiary} size={20} />)}
+    {trailing || (onPress && <ChevronRight color={themeColors.text.tertiary} size={20} />)}
   </TouchableOpacity>
 );
 
@@ -188,13 +210,14 @@ interface AlertModalProps {
   onCancel: () => void;
   confirmText?: string;
   destructive?: boolean;
+  themeColors: any;
 }
 
-const AlertModal = ({ title, message, onConfirm, onCancel, confirmText = 'Confirm', destructive }: AlertModalProps) => (
+const AlertModal = ({ title, message, onConfirm, onCancel, confirmText = 'Confirm', destructive, themeColors }: AlertModalProps) => (
   <View style={styles.modalOverlay} onStartShouldSetResponder={() => true}>
-    <View style={styles.modal} onStartShouldSetResponder={() => true}>
-      <Text style={styles.modalTitle}>{title}</Text>
-      <Text style={styles.modalMessage}>{message}</Text>
+    <View style={[styles.modal, { backgroundColor: themeColors.background.primary }]} onStartShouldSetResponder={() => true}>
+      <Text style={[styles.modalTitle, { color: themeColors.text.primary }]}>{title}</Text>
+      <Text style={[styles.modalMessage, { color: themeColors.text.secondary }]}>{message}</Text>
       <View style={styles.modalActions}>
         <AppButton title="Cancel" variant="ghost" onPress={onCancel} style={styles.modalBtn} />
         <AppButton
@@ -211,33 +234,78 @@ const AlertModal = ({ title, message, onConfirm, onCancel, confirmText = 'Confir
 interface AccountSheetProps {
   onClose: () => void;
   onDelete: () => void;
+  themeColors: any;
 }
 
-const AccountSheet = ({ onClose, onDelete }: AccountSheetProps) => (
+const AccountSheet = ({ onClose, onDelete, themeColors }: AccountSheetProps) => (
   <View style={styles.modalOverlay} onStartShouldSetResponder={() => true}>
-    <View style={styles.sheet} onStartShouldSetResponder={() => true}>
-      <View style={styles.modalHandle} />
-      <Text style={styles.sheetTitle}>Account</Text>
+    <View style={[styles.sheet, { backgroundColor: themeColors.background.primary }]} onStartShouldSetResponder={() => true}>
+      <View style={[styles.modalHandle, { backgroundColor: themeColors.border.primary }]} />
+      <Text style={[styles.sheetTitle, { color: themeColors.text.primary }]}>Account</Text>
       <View style={styles.sheetOptions}>
-        <TouchableOpacity style={styles.sheetOption} onPress={onClose} activeOpacity={0.7}>
-          <View style={styles.sheetOptionIcon}>
-            <User color={colors.text.primary} size={22} />
+        <TouchableOpacity style={[styles.sheetOption, { backgroundColor: themeColors.surface.primary, borderColor: themeColors.border.primary }]} onPress={onClose} activeOpacity={0.7}>
+          <View style={[styles.sheetOptionIcon, { backgroundColor: themeColors.surface.secondary }]}>
+            <User color={themeColors.text.primary} size={22} />
           </View>
-          <Text style={styles.sheetOptionLabel}>Edit Profile</Text>
+          <Text style={[styles.sheetOptionLabel, { color: themeColors.text.primary }]}>Edit Profile</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.sheetOption} onPress={onClose} activeOpacity={0.7}>
-          <View style={styles.sheetOptionIcon}>
-            <Shield color={colors.text.primary} size={22} />
+        <TouchableOpacity style={[styles.sheetOption, { backgroundColor: themeColors.surface.primary, borderColor: themeColors.border.primary }]} onPress={onClose} activeOpacity={0.7}>
+          <View style={[styles.sheetOptionIcon, { backgroundColor: themeColors.surface.secondary }]}>
+            <Shield color={themeColors.text.primary} size={22} />
           </View>
-          <Text style={styles.sheetOptionLabel}>Security</Text>
+          <Text style={[styles.sheetOptionLabel, { color: themeColors.text.primary }]}>Security</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.sheetOption, styles.sheetOptionDestructive]} onPress={onDelete} activeOpacity={0.7}>
-          <View style={styles.sheetOptionIcon}>
-            <LogOut color={colors.status.danger} size={22} />
+        <TouchableOpacity style={[styles.sheetOption, styles.sheetOptionDestructive, { backgroundColor: themeColors.surface.primary, borderColor: themeColors.status.danger }]} onPress={onDelete} activeOpacity={0.7}>
+          <View style={[styles.sheetOptionIcon, { backgroundColor: themeColors.surface.secondary }]}>
+            <LogOut color={themeColors.status.danger} size={22} />
           </View>
-          <Text style={styles.sheetOptionLabelDestructive}>Delete Account</Text>
+          <Text style={[styles.sheetOptionLabelDestructive, { color: themeColors.status.danger }]}>Delete Account</Text>
         </TouchableOpacity>
       </View>
+    </View>
+  </View>
+);
+
+interface ThemePickerModalProps {
+  onClose: () => void;
+  onSelect: (color: string) => void;
+  currentColor: string;
+  themeColors: any;
+}
+
+const ThemePickerModal = ({ onClose, onSelect, currentColor, themeColors }: ThemePickerModalProps) => (
+  <View style={styles.modalOverlay} onStartShouldSetResponder={() => true}>
+    <View style={[styles.themePickerModal, { backgroundColor: themeColors.background.primary }]} onStartShouldSetResponder={() => true}>
+      <View style={[styles.modalHandle, { backgroundColor: themeColors.border.primary }]} />
+      <Text style={[styles.sheetTitle, { color: themeColors.text.primary }]}>Choose Theme Color</Text>
+      <View style={styles.colorGrid}>
+        {THEME_COLORS.map((color) => (
+          <TouchableOpacity
+            key={color.name}
+            style={[
+              styles.colorOption,
+              currentColor === color.value && styles.colorOptionSelected,
+            ]}
+            onPress={() => {
+              onSelect(color.value);
+              onClose();
+            }}
+            activeOpacity={0.8}
+          >
+            <View
+              style={[
+                styles.colorCircle,
+                { backgroundColor: color.value },
+                currentColor === color.value && styles.colorCircleSelected,
+              ]}
+            />
+            <Text style={[styles.colorName, { color: themeColors.text.primary }]}>{color.name}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+      <TouchableOpacity style={styles.colorCloseBtn} onPress={onClose} activeOpacity={0.7}>
+        <Text style={[styles.colorCloseBtnText, { color: themeColors.text.secondary }]}>Cancel</Text>
+      </TouchableOpacity>
     </View>
   </View>
 );
@@ -264,12 +332,12 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.3)',
   },
   avatarText: {
-    color: colors.ivory,
+    color: 'rgba(255,255,255,1)',
     fontSize: 36,
     fontWeight: '800',
   },
   username: {
-    color: colors.ivory,
+    color: 'rgba(255,255,255,1)',
     fontSize: 24,
     fontWeight: '800',
     letterSpacing: 1,
@@ -284,10 +352,10 @@ const styles = StyleSheet.create({
     paddingBottom: 120,
   },
   card: {
-    backgroundColor: colors.surface.primary,
+    backgroundColor: 'transparent',
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.border.primary,
+    borderColor: 'transparent',
     overflow: 'hidden',
     marginBottom: spacing.lg,
   },
@@ -296,7 +364,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border.primary,
+    borderBottomColor: 'transparent',
   },
   rowPressable: {
     // extra styles for pressable rows
@@ -305,7 +373,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: radius.md,
-    backgroundColor: colors.surface.secondary,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.md,
@@ -315,12 +383,10 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   rowLabel: {
-    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '500',
   },
   rowDescription: {
-    color: colors.text.tertiary,
     fontSize: 12,
     marginTop: 2,
   },
@@ -340,21 +406,19 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   modal: {
-    backgroundColor: colors.background.primary,
+    backgroundColor: 'transparent',
     borderRadius: radius.xl,
     padding: spacing.xl,
     width: '100%',
     maxWidth: 340,
   },
   modalTitle: {
-    color: colors.text.primary,
     fontSize: 18,
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: spacing.md,
   },
   modalMessage: {
-    color: colors.text.secondary,
     fontSize: 14,
     textAlign: 'center',
     marginBottom: spacing.xl,
@@ -368,7 +432,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   sheet: {
-    backgroundColor: colors.background.primary,
+    backgroundColor: 'transparent',
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
     paddingTop: spacing.md,
@@ -380,12 +444,11 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: colors.border.primary,
+    backgroundColor: 'transparent',
     alignSelf: 'center',
     marginBottom: spacing.lg,
   },
   sheetTitle: {
-    color: colors.text.primary,
     fontSize: 18,
     fontWeight: '700',
     textAlign: 'center',
@@ -398,33 +461,83 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: spacing.md,
-    backgroundColor: colors.surface.primary,
+    backgroundColor: 'transparent',
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.border.primary,
+    borderColor: 'transparent',
   },
   sheetOptionDestructive: {
-    borderColor: colors.status.danger,
+    borderColor: 'transparent',
   },
   sheetOptionIcon: {
     width: 40,
     height: 40,
     borderRadius: radius.md,
-    backgroundColor: colors.surface.secondary,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.md,
   },
   sheetOptionLabel: {
     flex: 1,
-    color: colors.text.primary,
     fontSize: 16,
     fontWeight: '500',
   },
   sheetOptionLabelDestructive: {
     flex: 1,
-    color: colors.status.danger,
     fontSize: 16,
     fontWeight: '500',
+  },
+  // Theme Picker Modal Styles
+  themePickerModal: {
+    backgroundColor: 'transparent',
+    borderRadius: radius.xl,
+    paddingTop: spacing.md,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.xl,
+    width: '100%',
+    maxWidth: 380,
+  },
+  colorGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  colorOption: {
+    alignItems: 'center',
+    width: 70,
+  },
+  colorOptionSelected: {
+    // selected styles applied via colorCircleSelected
+  },
+  colorCircle: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 3,
+    borderColor: 'transparent',
+    marginBottom: spacing.xs,
+  },
+  colorCircleSelected: {
+    borderColor: 'rgba(255,255,255,1)',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  colorName: {
+    fontSize: 12,
+    fontWeight: '500',
+  },
+  colorCloseBtn: {
+    paddingVertical: spacing.sm,
+    alignItems: 'center',
+  },
+  colorCloseBtnText: {
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

@@ -4,6 +4,7 @@ import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '../hooks/useAuth';
+import { ThemeProvider } from '../context/ThemeContext';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { colors } from '../constants/colors';
 import { spacing } from '../constants/spacing';
@@ -54,13 +55,15 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
-      {isSupabaseConfigured ? (
-        <AuthProvider>
-          <Gate />
-        </AuthProvider>
-      ) : (
-        <SetupNotice />
-      )}
+      <ThemeProvider>
+        {isSupabaseConfigured ? (
+          <AuthProvider>
+            <Gate />
+          </AuthProvider>
+        ) : (
+          <SetupNotice />
+        )}
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
