@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader } from '../../components/Screen';
 import { AppButton } from '../../components/AppButton';
@@ -33,7 +33,7 @@ export default function CreateChallenge() {
 
   return (
     <Screen>
-      <ScreenHeader title="New challenge" right={<Text style={{ color: colors.lightViolet, fontWeight: '700' }} onPress={() => router.back()}>Close</Text>} />
+      <ScreenHeader title="New challenge" right={<Pressable onPress={() => router.back()}><Text style={{ color: colors.lightViolet, fontWeight: '700' }}>Close</Text></Pressable>} />
       <View style={{ flexDirection: 'row' }}>
         <Chip label="Battle (1v1)" active={mode === 'battle'} onPress={() => setMode('battle')} />
         <Chip label="Group" active={mode === 'group'} onPress={() => setMode('group')} />

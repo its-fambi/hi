@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image } from 'react-native';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useFocusEffect } from 'expo-router';
@@ -83,6 +83,22 @@ export default function Onboarding() {
     }, [])
   );
 
+  const [finished, setFinished] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      setCurrentStep(0);
+      setFinished(false);
+    }, [])
+  );
+
+  useEffect(() => {
+    if (currentStep >= onboardingSteps.length && !finished) {
+      setFinished(true);
+      handleFinish();
+    }
+  }, [currentStep, finished]);
+
   const step = onboardingSteps[currentStep];
   const isLastStep = currentStep === onboardingSteps.length - 1;
 
@@ -97,8 +113,7 @@ export default function Onboarding() {
     }
   };
 
-  if (currentStep >= onboardingSteps.length) {
-    handleFinish();
+  if (currentStep >= onboardingSteps.length || finished) {
     return null;
   }
 

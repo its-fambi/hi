@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Image, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Share, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, SectionTitle } from '../../components/Screen';
 import { AppButton } from '../../components/AppButton';
@@ -66,7 +66,7 @@ export default function ChallengeScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title={challenge.title} subtitle={`${challenge.mode === 'battle' ? 'Battle' : 'Group'} • ${open ? 'Open' : 'Closed'} • ${members.length} player${members.length === 1 ? '' : 's'}`} right={<Text style={{ color: colors.lightViolet, fontWeight: '700' }} onPress={() => router.back()}>Back</Text>} />
+      <ScreenHeader title={challenge.title} subtitle={`${challenge.mode === 'battle' ? 'Battle' : 'Group'} • ${open ? 'Open' : 'Closed'} • ${members.length} player${members.length === 1 ? '' : 's'}`} right={<Pressable onPress={() => router.back()}><Text style={{ color: colors.lightViolet, fontWeight: '700' }}>Back</Text></Pressable>} />
 
       {challenge.rule || challenge.description ? (
         <View style={styles.rule}>

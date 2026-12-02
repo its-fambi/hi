@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { AppButton } from '../components/AppButton';
 import { useAuth } from '../hooks/useAuth';
@@ -44,9 +44,11 @@ export default function AuthScreen() {
           <TextInput style={styles.input} placeholder="Email" placeholderTextColor={colors.muted} autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
           <TextInput style={styles.input} placeholder="Password" placeholderTextColor={colors.muted} secureTextEntry value={password} onChangeText={setPassword} />
           <AppButton title={mode === 'in' ? 'SIGN IN' : 'CREATE ACCOUNT'} onPress={submit} loading={busy} />
-          <Text style={styles.switch} onPress={() => setMode(mode === 'in' ? 'up' : 'in')}>
+          <Pressable onPress={() => setMode(mode === 'in' ? 'up' : 'in')}>
+          <Text style={styles.switch}>
             {mode === 'in' ? "New here? Create an account" : 'Have an account? Sign in'}
           </Text>
+        </Pressable>
         </View>
       </KeyboardAvoidingView>
     </LinearGradient>

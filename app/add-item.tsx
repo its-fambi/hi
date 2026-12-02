@@ -88,7 +88,9 @@ export default function AddItemScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title={existing ? 'Edit piece' : 'Add a piece'} right={<Text style={{ color: colors.lightViolet, fontWeight: '700' }} onPress={() => router.back()}>Close</Text>} />
+      <ScreenHeader title={existing ? 'Edit piece' : 'Add a piece'} right={<Pressable onPress={() => router.back()}>
+          <Text style={{ color: colors.lightViolet, fontWeight: '700' }}>Close</Text>
+        </Pressable>} />
 
       <View style={styles.preview}>
         {preview ? <Image source={{ uri: preview }} style={{ width: '100%', height: '100%' }} /> : <ImagePlus color={colors.muted} size={44} />}

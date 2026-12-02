@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Pressable, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, SectionTitle } from '../../components/Screen';
 import { AppButton } from '../../components/AppButton';
@@ -104,7 +104,9 @@ export default function FriendsScreen() {
             <View key={f.friendship.id} style={styles.row}>
               <Text style={styles.name}>{f.other.username}</Text>
               <Text style={styles.pts}>{f.other.points} pts</Text>
-              <Text style={styles.remove} onPress={async () => { try { await removeFriendship(f.friendship.id); load(); } catch (e) { notify('Failed', errMsg(e)); } }}>Remove</Text>
+              <Pressable onPress={async () => { try { await removeFriendship(f.friendship.id); load(); } catch (e) { notify('Failed', errMsg(e)); } }}>
+  <Text style={styles.remove}>Remove</Text>
+</Pressable>
             </View>
           )) : <Empty title="No friends yet" text="Add friends by username, or just share a challenge code." />}
           {outgoing.length ? <Text style={styles.pending}>Pending: {outgoing.map((o) => o.other.username).join(', ')}</Text> : null}

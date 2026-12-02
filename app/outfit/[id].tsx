@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, SectionTitle } from '../../components/Screen';
 import { AppButton } from '../../components/AppButton';
@@ -23,7 +23,7 @@ export default function OutfitDetail() {
   useFocusEffect(useCallback(() => { refreshCloset(); refreshOutfits(); }, [refreshCloset, refreshOutfits]));
 
   const outfit = outfits.find((o) => o.id === id);
-  if (!outfit) return <Screen><ScreenHeader title="Outfit" right={<Text style={{ color: colors.lightViolet }} onPress={() => router.back()}>Back</Text>} /><Empty title="Not found" text="This outfit may have been deleted." /></Screen>;
+  if (!outfit) return <Screen><ScreenHeader title="Outfit" right={<Pressable onPress={() => router.back()}><Text style={{ color: colors.lightViolet }}>Back</Text></Pressable>} /><Empty title="Not found" text="This outfit may have been deleted." /></Screen>;
   const list = outfitItems(outfit, items);
 
   const remove = async () => {
@@ -33,7 +33,7 @@ export default function OutfitDetail() {
 
   return (
     <Screen>
-      <ScreenHeader title={outfit.name} subtitle={outfit.occasion ? `For: ${outfit.occasion}` : undefined} right={<Text style={{ color: colors.lightViolet, fontWeight: '700' }} onPress={() => router.back()}>Back</Text>} />
+      <ScreenHeader title={outfit.name} subtitle={outfit.occasion ? `For: ${outfit.occasion}` : undefined} right={<Pressable onPress={() => router.back()}><Text style={{ color: colors.lightViolet, fontWeight: '700' }}>Back</Text></Pressable>} />
       <SectionTitle>Pieces</SectionTitle>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
         {list.map((i) => <ClothingCard key={i.id} item={i} />)}
