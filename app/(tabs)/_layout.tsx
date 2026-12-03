@@ -6,6 +6,7 @@ import { colors } from '../../constants/colors';
 
 export default function TabLayout() {
   const [activeTab, setActiveTab] = useState('index');
+  const router = useRouter();
   const { route } = useRouter();
 
   // Sync activeTab with current route
