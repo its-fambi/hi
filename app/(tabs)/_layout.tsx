@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import { Tabs, useRouter } from 'expo-router';
 import { Home, Shirt, Sparkles, User, Users, Settings, Home as HomeFilled, Shirt as ShirtFilled, Sparkles as SparklesFilled, User as UserFilled, Users as UsersFilled, Settings as SettingsFilled } from 'lucide-react-native';
@@ -6,7 +6,13 @@ import { colors } from '../../constants/colors';
 
 export default function TabLayout() {
   const [activeTab, setActiveTab] = useState('index');
-  const router = useRouter();
+  const { route } = useRouter();
+
+  // Sync activeTab with current route
+  useEffect(() => {
+    const currentRoute = route.name;
+    setActiveTab(currentRoute.replace('/', ''));
+  }, [route.name]);
 
   const tabs = [
     { key: 'index', label: 'Home', icon: <Home color={colors.text.tertiary} size={24} />, activeIcon: <HomeFilled color={colors.interactive.primary} size={24} /> },

@@ -93,7 +93,7 @@ export default function ProfileScreen() {
               <AppButton
                 title={`View all ${outfits.length} outfits`}
                 variant="ghost"
-                onPress={() => router.push('/outfits')}
+                onPress={() => router.push('/(tabs)/closet')}
                 style={styles.viewAllBtn}
               />
             )}
@@ -122,7 +122,7 @@ export default function ProfileScreen() {
           <ActionRow
             icon={<Edit color={colors.text.primary} size={22} />}
             label="Edit Profile"
-            onPress={() => router.push('/profile/edit')}
+            onPress={() => router.push('/(tabs)/settings')}
           />
           <ActionRow
             icon={<LogOut color={colors.status.danger} size={22} />}

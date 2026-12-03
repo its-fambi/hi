@@ -87,8 +87,14 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isLoading, onFinish }) =>
     );
   }, []);
 
+  // Call onFinish when loading completes
+  useEffect(() => {
+    if (!isLoading) {
+      onFinish();
+    }
+  }, [isLoading, onFinish]);
+
   if (!isLoading) {
-    onFinish();
     return null;
   }
 
